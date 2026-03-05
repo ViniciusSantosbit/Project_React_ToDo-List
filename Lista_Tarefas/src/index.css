@@ -1,0 +1,189 @@
+/* Importando uma fonte mais moderna */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.layout-split {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow: hidden;
+  background-color: #0f172a; /* Fundo escuro profundo para contraste */
+}
+
+/* LADO ESQUERDO: Minimalista e Elegante */
+.side-content {
+  flex: 1.2; /* Um pouco maior para destaque */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #bae5cb 0%, #001603 100%);
+  position: relative;
+  padding: 30px;
+}
+
+/* BOX COM EFEITO GLASSMORPHISM */
+.todo-box {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  width: 100%;
+  max-width: 720px;
+  padding: 50px;
+  border-radius: 32px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.todo-box h1 {
+  font-size: 3.8rem;
+  font-weight: 800;
+  color: #1e293b;
+  margin-bottom: 35px;
+  letter-spacing: -2px;
+  line-height: 1;
+  background: linear-gradient(to right, #42691e, #02310a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* GRUPO DE ENTRADA REESTILIZADO */
+.input-group {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+input {
+  flex: 1;
+  padding: 18px 24px;
+  border-radius: 16px;
+  border: 2px solid #f1f5f9;
+  background-color: #f8fafc;
+  color: #1e293b;
+  font-size: 1rem;
+  font-weight: 500;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  border-color: #6366f1;
+  background-color: #fff;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+.btn-add {
+  background: #05622a;
+  color: white;
+  border: none;
+  padding: 0 28px;
+  border-radius: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 6px -1px rgba(4, 43, 1, 0.2);
+}
+
+.btn-add:hover {
+  transform: translateY(-2px);
+  background: #064803;
+  box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+}
+
+/* LISTA DE TAREFAS ESTILO "CARD" */
+.task-list {
+  list-style: none;
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+/* Scrollbar invisível mas funcional */
+.task-list::-webkit-scrollbar { width: 4px; }
+.task-list::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  background: #f8fafc;
+  border-radius: 16px;
+  border: 1px solid #f1f5f9;
+  transition: all 0.2s ease;
+}
+
+.task-item:hover {
+  transform: scale(1.02);
+  border-color: #e2e8f0;
+}
+
+.task-item span {
+  color: #334155;
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.completed {
+  background: #f1f5f9;
+  opacity: 0.7;
+}
+
+.completed span {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+/* BOTÕES DE AÇÃO COM ÍCONES OU CORES SUAVES */
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-check, .btn-del {
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-check { background: #dcfce7; color: #166534; }
+.btn-check:hover { background: #22c55e; color: white; }
+
+.btn-del { background: #fee2e2; color: #991b1b; }
+.btn-del:hover { background: #ef4444; color: white; }
+
+/* LADO DIREITO: Imagem com Overlay */
+.side-image {
+  flex: 1;
+  position: relative;
+}
+
+.side-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Overlay escuro na imagem para dar um ar mais misterioso/elegante */
+.side-image::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(to right, rgba(0,0,0,0.2), transparent);
+}
+
+@media (max-width: 1024px) {
+  .side-image { display: none; }
+}
+

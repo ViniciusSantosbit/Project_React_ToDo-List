@@ -1,0 +1,223 @@
+/* Reset básico e fundo */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  padding: 20px;
+}
+
+/* Cartão principal */
+.todo-box {
+  background: #ffffff;
+  width: 100%;
+  max-width: 450px;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 25px;
+  font-weight: 700;
+}
+
+/* Grupo de Input e Botão Add */
+.input-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+input {
+  flex: 1;
+  padding: 12px 15px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+input:focus {
+  border-color: #667eea;
+}
+
+.btn-add {
+  background-color: #0e3602;
+  color: white;
+  border: none;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-add:hover {
+  background-color: #5a67d8;
+}
+
+/* Lista de Tarefas */
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid #edf2f7;
+  transition: background 0.2s;
+}
+
+.task-item:hover {
+  background-color: #f8fafc;
+}
+
+.task-item span {
+  font-size: 16px;
+  color: #4a5568;
+  flex: 1;
+}
+
+/* Estilo quando concluída */
+.completed span {
+  text-decoration: line-through;
+  color: #a0aec0;
+}
+
+/* Botões de Ação */
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  cursor: pointer;
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+
+.btn-check {
+  background-color: #e6fffa;
+  color: #38b2ac;
+  border-color: #38b2ac;
+}
+
+.btn-check:hover {
+  background-color: #38b2ac;
+  color: white;
+}
+
+.btn-del {
+  background-color: #fff5f5;
+  color: #f56565;
+  border-color: #f56565;
+}
+
+.btn-del:hover {
+  background-color: #f56565;
+  color: white;
+}
+
+/* Estilo das Tags */
+.tag {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  font-weight: bold;
+  margin-bottom: 4px;
+  display: center;
+}
+
+.tag-pessoal { background: #e9e0aa; color: #e1ec3c; }
+.tag-trabalho { background: #e2b9e8; color: #7b1fa2; }
+.tag-estudo { background: #aeddeb; color: #388e3c; }
+
+/* Ajuste do item da lista */
+.task-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.task-time {
+  font-size: 0.75rem;
+  color: #7f7878;
+}
+
+.data-hoje {
+  color: #2d5a27;
+  font-weight: 500;
+  text-transform: capitalize;
+  margin-bottom: 15px;
+}
+
+.progress-container {
+  margin-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-bottom: 4px;
+  color: #555;
+}
+
+.progress-bar-bg {
+  background-color: #eee;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden; /*Serve pro preenchimento não sair da borda */
+
+}
+
+.progress-bar-fill{
+  height: 100%;
+  transition: width 0.5 ease-in-out
+}
+
+.fill-pessoal {background-color: #0228d1; }
+.fill-trabalho {background-color: #ff0101 }
+.fill-estudo {background-color: #388e3c  }
+
+.brilho-dourado {
+  background-color: #e9c80c !important;
+  box-shadow: 0 0 12px rgb(255, 217, 1);
+  animation: pulsarDourado 2s infinite;
+}
+
+@keyframes pulsarDourado {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(1.2); }
+  100% { filter: brightness(1); }
+}
+
+/* Estilos base da barra */
+.progress-bar-bg {
+  background-color: #f2f0f0;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  transition: width 0.5s ease-in-out;
+}
